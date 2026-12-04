@@ -18,7 +18,7 @@ class DevelopmentConfig(Config):
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or "sqlite:///dev.db"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     JWT_SECRET = os.environ.get("JWT_SECRET", "dev-secret-change-me")
-    JWT_LIFETIME_MINUTES = 30
+    JWT_LIFETIME_MINUTES = 60
 
 
 class TestingConfig(Config):
@@ -26,7 +26,11 @@ class TestingConfig(Config):
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
 
 class ProductionConfig(Config):
-    pass
+    DEBUG = True
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or "sqlite:///dev.db"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    JWT_SECRET = os.environ.get("JWT_SECRET", "dev-secret-change-me")
+    JWT_LIFETIME_MINUTES = 30
 
 config_map = {
     "development": DevelopmentConfig,
