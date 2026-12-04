@@ -2,6 +2,32 @@
 
 This project is my backend project for BE 106 where a user can track commissions that they can create, edit and delete. Below are different pathways to run my app "Commission Tracker API".
 
+## Running Commission Tracker API from Powershell using [Render, Supabase, Docker]:
+
+Run these commands in order starting from a fresh empty directory:
+
+- 1. Confirm you are in a fresh empty directory
+pwd
+ls
+
+- 2. Clone the repository (replace with your actual GitHub repo URL)
+git clone https://github.com<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+
+- 3. Verify the project files are present (Dockerfile, docker-compose.yml, wsgi.py, task_tracker/)
+ls
+
+- 4. Create the .env file with required variables (redacted example values)
+@"
+DATABASE_URL=postgresql+psycopg://<user>:<password>@db:5432/app_db
+SECRET_KEY=replace-with-random-secret-key
+JWT_SECRET_KEY=replace-with-random-jwt-secret
+FLASK_ENV=development
+"@ | Out-File -FilePath .env -Encoding utf8
+
+- 5. Build and start the web and database containers
+docker compose up --build
+
 
 ## Project Deployment Summary (Commission Tracker API)
 
