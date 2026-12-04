@@ -1,4 +1,4 @@
-from task_tracker.__init__ import create_app
+from task_tracker import create_app
 
 app = create_app("development")
 
