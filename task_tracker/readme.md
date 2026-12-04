@@ -1,3 +1,62 @@
+## Commission Tracker API v2
+
+This project is my backend project for BE 106 where a user can track commissions that they can create, edit, and delete. Below are the pathways to run **Commission Tracker API** locally via PowerShell and Docker, as well as the live production deployment details.
+
+---
+
+### Local Setup & Running with Docker (PowerShell)
+
+#### Prerequisites
+* [Git](https://git-scm.com) installed
+* [Docker Desktop](https://docker.com) installed and running
+
+#### 1. Clone the Repository
+Open PowerShell, navigate to an empty directory, and clone the repository:
+```powershell
+git clone https://github.com/FoodofPluto/Task_tracker_Docker_API
+cd Task_tracker_Docker_API
+```
+
+#### 2. Configure Environment Variables (`.env`)
+Copy `.env.example` to `.env` (which sets up the local PostgreSQL container credentials, database URL, Flask app entry point, and port `8000`):
+```powershell
+Copy-Item .env.example .env
+```
+*(Optional: Open `.env` and replace `SECRET_KEY` and `JWT_SECRET_KEY` with your own random strings before running.)*
+
+#### 3. Build and Start the Containers
+Build the application image and start both the Flask API (`web`) and PostgreSQL (`db`) services:
+```powershell
+docker compose up --build -d
+```
+* Database migrations (`flask db upgrade`) run automatically when the `web` container starts.
+* Verify the API is running and listening on port `8000`:
+  ```powershell
+  docker compose logs web
+  ```
+* Your local API is now available at: **`http://localhost:8000`**
+
+#### 4. Stop the Containers
+When finished testing locally, shut down the containers:
+```powershell
+docker compose down
+```
+
+---
+
+### Project Deployment Summary (Production)
+
+* **Live Production URL:** `https://commission-tracker-api-nill.onrender.com` (listening on port `10000`)
+* **Database Configuration:** Production connects to **Supabase** PostgreSQL using the IPv4-compatible **Session Pooler** URI configured via the `DATABASE_URL` environment variable in Render.
+* **Database Migrations:** Schema migrations run automatically on container startup via the `Dockerfile` `CMD` instruction (`flask db upgrade`) before Gunicorn serves traffic.
+* **Application Structure:** Root-level `wsgi.py` imports `create_app` from the `task_tracker` package (tracked directly in Git with `gunicorn` serving the application).
+
+
+
+
+
+
+
 ## Commission Tracker API v1 ##
 
 This project is my backend project for BE 106 where a user can track commissions that they can create, edit and delete. Below are different pathways to run my app "Commission Tracker API".
