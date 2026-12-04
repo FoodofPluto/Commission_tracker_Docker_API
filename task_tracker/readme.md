@@ -1,6 +1,27 @@
-## Task Tracker API v1 ##
+## Commission Tracker API v1 ##
 
-This project is my backend project for BE 106 where a user can track commissions that they can create, edit and delete.
+This project is my backend project for BE 106 where a user can track commissions that they can create, edit and delete. Below are different pathways to run my app "Commission Tracker API".
+
+
+## Project Deployment Summary (Commission Tracker API)
+
+- Live Production URL: 
+
+https://commission-tracker-api-nill.onrender.com (listening on port 10000)
+
+
+- Database Configuration: 
+
+Production connects to Supabase PostgreSQL using the IPv4-compatible Session Pooler URI configured via the DATABASE_URL environment variable in Render.
+
+- Database Migrations: 
+
+Schema migrations run automatically on container startup via the Dockerfile CMD instruction before serving traffic.
+
+- Application Structure: 
+
+Root-level wsgi.py imports create_app from the task_tracker package (tracked directly in Git with gunicorn serving the application).
+
 
 ## Running with Docker Compose
 
