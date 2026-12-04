@@ -1,7 +1,0 @@
-.env
-.gitignore
-.env.example
-venv
-.git
-__pycache__/
-dev.db
