@@ -22,7 +22,7 @@ Backend REST API for BE 106 where authenticated users can register, log in, and 
 ### 1. Clone the Repository
 Open PowerShell, navigate to an empty directory, and clone the repository:
 ```powershell
-git clone https://github.com
+git clone https://github.com/FoodofPluto/Commission_tracker_Docker_API
 cd Task_tracker_Docker_API
 ```
 
